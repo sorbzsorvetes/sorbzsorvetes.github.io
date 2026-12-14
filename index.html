@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -20,7 +20,7 @@
       <img class="logo-img" src="logo.png" alt="" onerror="this.remove()">
       <span class="logo">Sorb<span class="z">z</span></span>
     </a>
-    <nav><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#insta">Instagram</a><a href="#visite">Visite</a></nav>
+    <nav><a href="#como">Como funciona</a><a href="#horario">Horário</a><a href="#novidades">Novidades</a><a href="#insta">Instagram</a><a href="#visite">Visite</a></nav>
     <div class="conta">
       <button class="btn peq" id="bEntrar">👤 Entrar</button>
       <div class="loginbox oculto" id="loginBox">
@@ -74,6 +74,21 @@
       <div class="card regra"><div class="ic">🛒</div><h3>Compre</h3><p>Informe seu celular no caixa a cada compra.</p></div>
       <div class="card regra"><div class="ic">⭐</div><h3>Acumule</h3><p id="rAcumule">Cada R$100 em compras vira 1 carimbo. O troco fica guardado pro próximo.</p></div>
       <div class="card regra"><div class="ic">🎁</div><h3>Ganhe</h3><p id="rGanhe">Completou 5 carimbos? Seu pote de 2L da linha Creamy é por nossa conta.</p></div>
+    </div>
+  </section>
+
+  <section class="secao" id="horario">
+    <h2>Horário de <span>funcionamento</span></h2>
+    <div class="grid2">
+      <div class="card">
+        <div class="status" id="hStatus"></div>
+        <ul class="semana" id="hSemana"></ul>
+      </div>
+      <div class="card especial" id="hEspecial">
+        <span class="selo">🎄 Horário especial de fim de ano</span>
+        <ul class="semana" id="hFeriados"></ul>
+        <small>Nos demais dias, funcionamos normalmente das 12h às 21h.</small>
+      </div>
     </div>
   </section>
 
@@ -284,6 +299,43 @@ $('#fConsulta').addEventListener('submit', async e => {
     m.className = 'msg erro'; m.textContent = 'Não foi possível consultar agora. Tente de novo em instantes.';
   } finally { b.disabled = false; b.textContent = 'Entrar'; }
 });
+
+/* ---------- horário (fuso de São Paulo) ---------- */
+const HORARIO = { abre: 12, fecha: 21 };
+const ESPECIAIS = [ // [dia/mês, ano, abre, fecha] — null = fechado
+  ['24/12', 2026, 11, 18, 'Véspera de Natal'], ['25/12', 2026, null, null, 'Natal'],
+  ['31/12', 2026, 11, 18, 'Véspera de Ano-Novo'], ['01/01', 2027, null, null, 'Ano-Novo']
+];
+function proxima(agora) { // próxima abertura a partir de amanhã
+  for (let i = 1; i <= 7; i++) {
+    const d = new Date(agora); d.setDate(d.getDate() + i);
+    const dm = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+    const e = ESPECIAIS.find(x => x[0] === dm && x[1] === d.getFullYear());
+    const abre = e ? e[2] : HORARIO.abre;
+    if (abre != null) return (i === 1 ? 'abre amanhã' : `abre dia ${dm}`) + ` às ${abre}h`;
+  }
+  return '';
+}
+function renderHorario() {
+  const agora = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const dm = String(agora.getDate()).padStart(2, '0') + '/' + String(agora.getMonth() + 1).padStart(2, '0');
+  const hoje = ESPECIAIS.find(e => e[0] === dm && e[1] === agora.getFullYear());
+  const [abre, fecha] = hoje ? [hoje[2], hoje[3]] : [HORARIO.abre, HORARIO.fecha];
+  const h = agora.getHours() + agora.getMinutes() / 60;
+  const aberto = abre != null && h >= abre && h < fecha;
+  $('#hStatus').innerHTML = aberto
+    ? `<b class="aberto">● Aberto agora</b> · fecha às ${fecha}h`
+    : `<b class="fechado">● Fechado agora</b>` + (abre != null && h < abre ? ` · abre hoje às ${abre}h` : ` · ${proxima(agora)}`);
+  const dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+  $('#hSemana').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d =>
+    `<li class="${d === agora.getDay() ? 'hoje' : ''}"><span>${dias[d]}</span><b>12h às 21h</b></li>`).join('') +
+    '<li><span>Feriados</span><b>12h às 21h</b></li>';
+  const fim = new Date(2027, 0, 2);
+  if (agora >= fim) { $('#hEspecial').classList.add('oculto'); return; }
+  $('#hFeriados').innerHTML = ESPECIAIS.map(e =>
+    `<li class="${e[0] === dm && e[1] === agora.getFullYear() ? 'hoje' : ''}"><span>${e[0]} · ${e[4]}</span>${e[2] == null ? '<b class="fechado">Fechado</b>' : `<b>${e[2]}h às ${e[3]}h</b>`}</li>`).join('');
+}
+renderHorario();
 
 (async () => {
   const telUrl = soDig(new URLSearchParams(location.search).get('tel'));

@@ -29,6 +29,22 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 @keyframes desce{from{opacity:0;transform:translateY(-8px)}}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 
+/* horário */
+#horario>h2{font-size:2rem;margin-bottom:16px}
+#horario>h2 span{color:var(--rosa)}
+.status{font-weight:700;color:var(--suave);margin-bottom:12px}
+.status b.aberto{color:#3ee08a}
+.fechado{color:#ff6b9a}
+.semana{list-style:none}
+.semana li{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-bottom:1px solid var(--borda);border-radius:10px}
+.semana li:last-child{border-bottom:0}
+.semana li.hoje{background:rgba(63,231,240,.12);font-weight:800}
+.semana li span{color:var(--suave)}
+.semana li.hoje span{color:var(--texto)}
+.especial{border-color:rgba(255,214,10,.45);background:linear-gradient(160deg,rgba(255,214,10,.12),rgba(255,45,149,.10))}
+.especial .selo{margin-bottom:12px}
+.especial small{display:block;color:var(--suave);margin-top:10px}
+
 /* instagram */
 .insta-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .insta-cab h2{font-size:2rem}
