@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -17,7 +17,7 @@
 <body>
 <div class="wrap">
   <header class="topo">
-    <a class="marca" href="./"><span class="logo">Sorb<span class="z">z</span></span><span class="selo">Painel</span></a>
+    <a class="marca" href="./"><img class="logo-img" src="logo.png?v=1" alt="Sorbz"><span class="selo">Painel</span></a>
     <button class="btn fantasma peq oculto" id="bSair">Sair</button>
   </header>
 
@@ -76,7 +76,7 @@
         </div>
         <div>
           <div id="cResumo" class="fidelidade">
-            <div class="cab"><div><div class="ola" id="rNome">Cartão do cliente</div><small id="rTel">Digite um celular ao lado</small></div><span class="logo">Sorb<span class="z">z</span></span></div>
+            <div class="cab"><div><div class="ola" id="rNome">Cartão do cliente</div><small id="rTel">Digite um celular ao lado</small></div><img class="logo-card" src="logo.png?v=1" alt="Sorbz"></div>
             <div class="carimbos" id="rCarimbos"></div>
             <div class="info"><span id="rTexto"></span><small id="rSaldo"></small></div>
             <button class="btn amarelo oculto" id="bResgatar" style="margin-top:14px;width:100%;position:relative;z-index:1">🎁 Resgatar prêmio</button>
@@ -378,7 +378,7 @@ $('#bCartaz').onclick = () => {
   h1{font-family:'Baloo 2';font-size:34pt;line-height:1.05}h1 span{color:#ffd60a}
   .q{background:#fff;border-radius:10mm;padding:8mm;width:120mm;height:120mm}.q svg{width:100%;height:100%}
   p{font-size:16pt;font-weight:700}.s{background:#ffd60a;color:#1a0838;padding:3mm 7mm;border-radius:99px;font-weight:900;font-size:13pt}</style></head>
-  <body><div class="p"><div class="l">Sorb<b>z</b></div>
+  <body><div class="p"><img src="${location.origin + location.pathname.replace(/[^/]*$/, '')}logo.png?v=1" style="width:120mm">
   <h1>Ganhe sorvete<br>com o <span>Cartão Fidelidade</span>!</h1>
   <div class="q">${q.createSvgTag({ cellSize: 4, margin: 1, scalable: true })}</div>
   <p>📱 Aponte a câmera, crie seu cartão<br>e mostre seu QR no caixa.</p>
