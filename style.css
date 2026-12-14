@@ -26,6 +26,13 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   background:var(--roxo);border:1px solid var(--borda);box-shadow:0 24px 60px rgba(0,0,0,.5);animation:desce .2s ease}
 .loginbox .display{display:block;font-size:1.3rem;margin-bottom:10px}
 .loginbox .sair{display:inline-block;margin-top:6px;color:#ff8fc4;font-weight:800}
+.loginbox .troca{margin-top:10px;font-size:.88rem;color:var(--suave)}
+.loginbox .troca a{color:var(--amarelo);font-weight:800}
+.aceite{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600;font-size:.8rem;color:var(--suave)}
+.aceite input{width:auto;margin-top:2px;accent-color:var(--rosa)}
+.pote-mel{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.aviso-topo{position:relative;z-index:1;background:var(--amarelo);color:var(--roxo-esc);font-weight:900;padding:10px 14px;border-radius:12px;margin-bottom:14px}
+.loginbox{max-height:calc(100vh - 100px);overflow:auto}
 @keyframes desce{from{opacity:0;transform:translateY(-8px)}}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 

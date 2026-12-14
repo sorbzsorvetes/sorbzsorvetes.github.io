@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -32,6 +32,18 @@
         </form>
         <div class="msg" id="mConsulta"></div>
         <a href="#" id="bSairCli" class="oculto sair">Sair</a>
+        <p class="troca" id="irCadastro">Ainda não tem cartão? <a href="#">Crie agora, é grátis</a></p>
+        <form id="fCadastro" class="oculto" autocomplete="on">
+          <label for="cadNome">Seu nome</label>
+          <input id="cadNome" autocomplete="name" maxlength="60" placeholder="Nome e sobrenome" required>
+          <label for="cadTel" style="margin-top:10px">Seu celular (WhatsApp)</label>
+          <input id="cadTel" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" required>
+          <input id="cadSite" tabindex="-1" autocomplete="off" class="pote-mel" aria-hidden="true">
+          <label class="aceite"><input type="checkbox" id="cadAceite" required> Aceito que a Sorbz guarde meu nome e celular para o cartão fidelidade.</label>
+          <button class="btn amarelo" id="bCadastro" style="width:100%;margin-top:10px">Criar meu cartão</button>
+          <div class="msg" id="mCadastro"></div>
+          <p class="troca" id="irLogin">Já tenho cartão. <a href="#">Entrar</a></p>
+        </form>
       </div>
     </div>
   </header>
@@ -64,6 +76,7 @@
     <h1>A cada <b id="hValor">R$100</b>, um carimbo. Com <b id="hMeta">5</b>, você ganha <b id="hPremio">um pote de 2L Creamy</b>!</h1>
     <div class="cta">
       <button class="btn" id="bCta">🍦 Ver meu cartão</button>
+      <button class="btn amarelo" id="bCtaCad">✨ Criar meu cartão</button>
       <a class="btn fantasma" href="#insta">📸 Nosso Instagram</a>
     </div>
   </section>
@@ -204,6 +217,7 @@ function logado(nome) {
   $('#cartao').classList.remove('oculto');
   $('#bEntrar').textContent = '🍦 ' + (nome || 'Meu cartão');
   $('#fConsulta').classList.add('oculto'); $('#bSairCli').classList.remove('oculto');
+  $('#fCadastro').classList.add('oculto'); $('#irCadastro').classList.add('oculto'); $('#bCtaCad').classList.add('oculto');
   $('#loginBox .display').textContent = 'Você está conectado';
   $('#bCta').textContent = '🍦 Ver meu cartão';
   abrirLogin(false);
@@ -214,6 +228,7 @@ function deslogar() {
   $('#cartao').classList.add('oculto');
   $('#bEntrar').textContent = '👤 Entrar';
   $('#fConsulta').classList.remove('oculto'); $('#bSairCli').classList.add('oculto');
+  $('#irCadastro').classList.remove('oculto'); $('#bCtaCad').classList.remove('oculto');
   $('#loginBox .display').textContent = 'Acesse seu cartão';
   $('#tel').value = ''; abrirLogin(false);
   history.replaceState(null, '', location.pathname);
@@ -225,6 +240,43 @@ $('#bCta').onclick = e => {
   else { window.scrollTo({ top: 0, behavior: 'smooth' }); abrirLogin(); }
 };
 $('#bSairCli').onclick = e => { e.preventDefault(); deslogar(); };
+
+/* ---------- cadastro pelo próprio cliente ---------- */
+function modoCadastro(sim) {
+  $('#fCadastro').classList.toggle('oculto', !sim);
+  $('#fConsulta').classList.toggle('oculto', sim);
+  $('#irCadastro').classList.toggle('oculto', sim);
+  $('#loginBox .display').textContent = sim ? 'Crie seu cartão Sorbz' : 'Acesse seu cartão';
+  abrirLogin(); if (sim) setTimeout(() => $('#cadNome').focus(), 60);
+}
+$('#irCadastro a').onclick = e => { e.preventDefault(); modoCadastro(true); };
+$('#irLogin a').onclick = e => { e.preventDefault(); modoCadastro(false); };
+$('#bCtaCad').onclick = e => { e.stopPropagation(); window.scrollTo({ top: 0, behavior: 'smooth' }); modoCadastro(true); };
+$('#cadTel').addEventListener('input', e => e.target.value = mascara(e.target.value));
+$('#fCadastro').addEventListener('submit', async e => {
+  e.preventDefault();
+  const tel = soDig($('#cadTel').value), nome = $('#cadNome').value.trim(), m = $('#mCadastro'), b = $('#bCadastro');
+  m.className = 'msg'; m.textContent = '';
+  if (nome.length < 2) { m.className = 'msg erro'; m.textContent = 'Digite seu nome.'; return; }
+  if (tel.length < 10) { m.className = 'msg erro'; m.textContent = 'Digite o celular com DDD.'; return; }
+  b.disabled = true; b.innerHTML = '<span class="spin"></span> Criando';
+  try {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify({ a: 'cadastro', nome, tel, site: $('#cadSite').value }) }).then(r => r.json());
+    if (!r.ok) { m.className = 'msg erro'; m.textContent = r.erro; return; }
+    try { localStorage.setItem('sorbz_tel', tel); } catch (_) {}
+    $('#fCadastro').reset();
+    renderCartao(r.cliente, tel);
+    setTimeout(() => $('#cartao').scrollIntoView({ behavior: 'smooth' }), 100);
+    if (!r.novo) setTimeout(() => alertaTopo('Esse celular já tinha cartão. Aqui está ele! 🍦'), 300);
+    else setTimeout(() => alertaTopo('Cartão criado! Mostre seu QR no caixa a cada compra 🎉'), 300);
+  } catch (err) {
+    m.className = 'msg erro'; m.textContent = 'Não foi possível cadastrar agora. Tente de novo em instantes.';
+  } finally { b.disabled = false; b.textContent = 'Criar meu cartão'; }
+});
+function alertaTopo(t) {
+  const el = document.createElement('div'); el.className = 'aviso-topo'; el.textContent = t;
+  $('#cartaoCliente').prepend(el); setTimeout(() => el.remove(), 7000);
+}
 $('#loginBox').addEventListener('click', e => e.stopPropagation());
 document.addEventListener('click', () => abrirLogin(false));
 
@@ -343,6 +395,7 @@ renderHorario();
   try { t = telUrl || localStorage.getItem('sorbz_tel') || ''; } catch (_) {}
   if (!API || API.startsWith('COLE')) { renderPosts([]); renderInsta(); return; }
   if (t.length >= 10) { $('#tel').value = mascara(t); $('#fConsulta').requestSubmit(); }
+  else if (new URLSearchParams(location.search).has('cadastro')) modoCadastro(true);
   try {
     const r = await fetch(`${API}?a=info`).then(r => r.json());
     if (r.ok) { aplicaConfig(r.config); renderPosts(r.novidades); } else renderPosts([]);

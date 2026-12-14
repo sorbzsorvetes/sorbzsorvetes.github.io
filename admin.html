@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -159,6 +159,14 @@
             <h3 class="display" style="font-size:1.5rem;margin-bottom:8px">Planilha</h3>
             <p style="color:var(--suave);margin-bottom:12px">Todos os dados ficam na sua Planilha Google.</p>
             <button class="btn fantasma" id="bPlanilha">Abrir planilha</button>
+          </div>
+          <div class="card" style="margin-top:16px">
+            <h3 class="display" style="font-size:1.5rem;margin-bottom:8px">QR de cadastro da loja</h3>
+            <div class="qrbox" style="margin:0">
+              <div class="qr" id="qrLoja"></div>
+              <div><small>Deixe no balcão: o cliente escaneia, cria o cartão sozinho e no caixa só mostra o QR dele.</small>
+                <button class="btn amarelo peq" id="bCartaz">🖨 Imprimir cartaz</button></div>
+            </div>
           </div>
         </div>
       </div>
@@ -350,6 +358,35 @@ $('#bScan').onclick = async () => {
     toast('Não consegui abrir a câmera. Libere a permissão no navegador.');
   }
 };
+const linkCadastro = () => location.origin + location.pathname.replace(/[^/]*$/, '') + '?cadastro=1';
+function qrLoja() {
+  if (!window.qrcode) return;
+  const q = qrcode(0, 'M'); q.addData(linkCadastro()); q.make();
+  $('#qrLoja').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  return q;
+}
+qrLoja();
+$('#bCartaz').onclick = () => {
+  const q = qrLoja(); if (!q) return toast('QR não carregou. Recarregue a página.');
+  const w = window.open('', '_blank'); if (!w) return toast('Permita pop-ups para imprimir.');
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cartaz Sorbz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}body{font-family:Nunito,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .p{width:210mm;height:297mm;padding:22mm 18mm;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  background:linear-gradient(160deg,#5b1fb8,#3b0f7a 60%,#1a0838)}
+  .l{font-family:'Baloo 2';font-size:64pt;color:#3fe7f0;line-height:1}.l b{color:#ff2d95}
+  h1{font-family:'Baloo 2';font-size:34pt;line-height:1.05}h1 span{color:#ffd60a}
+  .q{background:#fff;border-radius:10mm;padding:8mm;width:120mm;height:120mm}.q svg{width:100%;height:100%}
+  p{font-size:16pt;font-weight:700}.s{background:#ffd60a;color:#1a0838;padding:3mm 7mm;border-radius:99px;font-weight:900;font-size:13pt}</style></head>
+  <body><div class="p"><div class="l">Sorb<b>z</b></div>
+  <h1>Ganhe sorvete<br>com o <span>Cartão Fidelidade</span>!</h1>
+  <div class="q">${q.createSvgTag({ cellSize: 4, margin: 1, scalable: true })}</div>
+  <p>📱 Aponte a câmera, crie seu cartão<br>e mostre seu QR no caixa.</p>
+  <div class="s">A cada R$${CFG.VALOR_POR_CARIMBO || 100} = 1 carimbo · ${CFG.CARIMBOS_PREMIO || 5} carimbos = ${esc(CFG.PREMIO || 'prêmio')}</div></div>
+  <script>setTimeout(()=>print(),900)<\/script></body></html>`);
+  w.document.close();
+};
+
 $('#bUm').onclick = () => {
   if (soDig($('#cTel').value).length < 10) return msg($('#mCompra'), 'Escaneie o QR ou digite o celular.', 'erro');
   $('#cValor').value = String(Number(CFG.VALOR_POR_CARIMBO) || 100).replace('.', ',');
