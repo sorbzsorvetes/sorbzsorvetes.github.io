@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="m"><rect width="1600" height="700" fill="url(#fade)"/></mask>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <filter id="suave" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <g mask="url(#m)">
+    <ellipse cx="300" cy="560" rx="340" ry="180" fill="#ff2d95" opacity=".12" filter="url(#blur)"/>
+    <ellipse cx="1350" cy="500" rx="320" ry="180" fill="#3fe7f0" opacity=".08" filter="url(#blur)"/>
+    <path filter="url(#suave)" fill="#4a2789" opacity=".45" d="M0 700H1600V330C1430 250 1270 380 1080 320 880 255 740 170 520 220 330 262 160 180 0 240Z"/>
+    <path filter="url(#suave)" fill="#5a33a3" opacity=".30" d="M0 700H1600V470C1440 410 1280 500 1090 460 900 420 760 360 560 395 360 430 190 380 0 420Z"/>
+    <g fill="none" stroke="#cdb8ff" stroke-width="1.2" opacity=".12">
+      <ellipse cx="1260" cy="560" rx="150" ry="60"/><ellipse cx="1260" cy="580" rx="150" ry="60"/>
+      <ellipse cx="1260" cy="600" rx="150" ry="60"/><ellipse cx="1260" cy="620" rx="150" ry="60"/>
+    </g>
+  </g>
+</svg>

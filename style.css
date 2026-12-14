@@ -218,17 +218,11 @@ dialog{border:0;border-radius:22px;padding:0;background:var(--roxo);color:var(--
 dialog::backdrop{background:rgba(10,2,25,.7);backdrop-filter:blur(3px)}
 dialog .card{border-radius:22px}
 
-/* fundo do site do cliente: ondas (baseado na arte da Sorbz) */
-body.cliente{background:radial-gradient(ellipse at 50% 35%,#4f2a8f 0%,#3a1c72 45%,#230c4f 100%) fixed;background-color:#230c4f}
-body.cliente:before{opacity:.05}
-body.cliente:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:url(fundo-topo.svg?v=2) top center/100% 92px no-repeat,
-    url(fundo-esq.svg?v=2) left center/auto 100% no-repeat,
-    url(fundo-dir.svg?v=2) right center/auto 100% no-repeat,
-    url(fundo-linhas.svg?v=2) center/cover no-repeat}
-body.cliente .topo{padding-top:30px}
-@media (max-width:760px){
-  body.cliente:after{background-size:100% 64px,auto 70%,auto 70%,cover;
-    background-position:top center,-60px 60%,calc(100% + 70px) 20%,center}
-  body.cliente .topo{padding-top:22px}
-}
+/* fundo do site do cliente: ondas suaves tom sobre tom, rolam junto com a página */
+body.cliente{background:
+    url(fundo-onda-topo.svg?v=1) top center/100% auto no-repeat,
+    url(fundo-onda-base.svg?v=1) bottom center/100% auto no-repeat,
+    linear-gradient(180deg,#3d1d78 0%,#311668 40%,#26104f 100%);
+  background-color:#26104f}
+body.cliente:before{display:none}
+@media (max-width:760px){body.cliente{background-size:260% auto,260% auto,auto}}
