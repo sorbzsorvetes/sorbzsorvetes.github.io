@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -116,14 +116,38 @@
     <div class="insta-grid" id="instaGrid"></div>
   </section>
 
-  <footer class="rodape" id="visite">
-    <div class="grade">
-      <div><b>📍 Endereço</b><span id="fEnd">Av. Santo Antônio, 771 — Osasco/SP</span></div>
-      <div><b>🕛 Horário</b><span id="fHor">Todos os dias e feriados, das 12h às 21h</span></div>
-      <div><b>📲 Fale com a gente</b><a id="fWhats" href="https://wa.me/5511992416163" target="_blank" rel="noopener">WhatsApp</a> ·
-        <a id="fInsta" href="https://instagram.com/sorbzsorvetes" target="_blank" rel="noopener">@sorbzsorvetes</a></div>
+  <section class="secao visite" id="visite">
+    <h2>Venha nos <span>visitar</span></h2>
+    <div class="visite-grade">
+      <div class="info-cards">
+        <div class="card info">
+          <div class="ic">📍</div>
+          <div><b>Endereço</b><span id="fEnd">Av. Santo Antônio, 771 — Osasco/SP</span>
+            <a class="btn ciano peq" id="fRota" href="https://www.google.com/maps/dir/?api=1&destination=Sorbz+Sorvetes+Av.+Santo+Ant%C3%B4nio+771+Osasco+SP" target="_blank" rel="noopener">🧭 Como chegar</a></div>
+        </div>
+        <div class="card info">
+          <div class="ic">🕛</div>
+          <div><b>Horário</b><span id="fHor">Todos os dias e feriados, das 12h às 21h</span>
+            <span class="status mini" id="fStatus"></span></div>
+        </div>
+        <div class="card info">
+          <div class="ic">💬</div>
+          <div><b>Fale com a gente</b><span>Encomendas, dúvidas e sugestões</span>
+            <div class="linha-btns">
+              <a class="btn peq zap" id="fWhats" href="https://wa.me/5511992416163" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn peq fantasma" id="fInsta" href="https://instagram.com/sorbzsorvetes" target="_blank" rel="noopener">@sorbzsorvetes</a>
+            </div></div>
+        </div>
+      </div>
+      <div class="card mapa">
+        <iframe title="Mapa da Sorbz Sorvetes" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Av.+Santo+Ant%C3%B4nio,+771+-+Osasco+-+SP&z=16&output=embed"></iframe>
+      </div>
     </div>
-    <p style="margin-top:22px;font-size:.85rem">© <span id="ano"></span> Sorbz Sorvetes Gourmet</p>
+  </section>
+
+  <footer class="rodape">
+    <p>© <span id="ano"></span> Sorbz Sorvetes Gourmet · Osasco/SP</p>
   </footer>
 </div>
 
@@ -376,6 +400,7 @@ function renderHorario() {
   $('#hStatus').innerHTML = aberto
     ? `<b class="aberto">● Aberto agora</b> · fecha às ${fecha}h`
     : `<b class="fechado">● Fechado agora</b>` + (abre != null && h < abre ? ` · abre hoje às ${abre}h` : ` · ${proxima(agora)}`);
+  $('#fStatus').innerHTML = $('#hStatus').innerHTML;
   const dias = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
   $('#hSemana').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d =>
     `<li class="${d === agora.getDay() ? 'hoje' : ''}"><span>${dias[d]}</span><b>12h às 21h</b></li>`).join('') +
