@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1400">
+  <defs>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="suave" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <!-- brilhos difusos alternando os lados -->
+  <ellipse cx="1350" cy="330" rx="320" ry="200" fill="#ff2d95" opacity=".09" filter="url(#blur)"/>
+  <ellipse cx="230" cy="1030" rx="320" ry="200" fill="#3fe7f0" opacity=".07" filter="url(#blur)"/>
+  <!-- onda 1: desce da direita para a esquerda -->
+  <path filter="url(#suave)" fill="#5a33a3" opacity=".30" d="M-40 420C220 330 420 470 680 420 940 370 1080 230 1320 250 1460 262 1560 320 1640 300V470C1540 500 1440 430 1310 440 1080 460 950 600 690 640 420 680 230 560-40 640Z"/>
+  <path filter="url(#suave)" fill="#6a40b8" opacity=".16" d="M-40 470C230 400 430 520 690 480 950 440 1090 320 1320 330 1460 336 1560 380 1640 370V420C1540 440 1440 390 1310 395 1080 405 950 520 690 560 430 600 230 510-40 560Z"/>
+  <!-- onda 2: sobe da esquerda para a direita -->
+  <path filter="url(#suave)" fill="#4a2789" opacity=".38" d="M-40 930C120 960 300 880 520 900 760 922 900 1040 1150 1020 1350 1004 1480 920 1640 940V1120C1480 1100 1340 1180 1140 1190 900 1202 760 1090 520 1080 300 1070 140 1140-40 1120Z"/>
+  <path filter="url(#suave)" fill="#5a33a3" opacity=".18" d="M-40 990C130 1010 300 950 520 965 760 982 910 1080 1150 1070 1350 1060 1480 990 1640 1000V1050C1480 1045 1340 1110 1140 1118 900 1126 760 1040 520 1032 300 1024 140 1070-40 1060Z"/>
+</svg>

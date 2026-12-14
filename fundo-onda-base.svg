@@ -12,9 +12,5 @@
     <ellipse cx="1350" cy="500" rx="320" ry="180" fill="#3fe7f0" opacity=".08" filter="url(#blur)"/>
     <path filter="url(#suave)" fill="#4a2789" opacity=".45" d="M0 700H1600V330C1430 250 1270 380 1080 320 880 255 740 170 520 220 330 262 160 180 0 240Z"/>
     <path filter="url(#suave)" fill="#5a33a3" opacity=".30" d="M0 700H1600V470C1440 410 1280 500 1090 460 900 420 760 360 560 395 360 430 190 380 0 420Z"/>
-    <g fill="none" stroke="#cdb8ff" stroke-width="1.2" opacity=".12">
-      <ellipse cx="1260" cy="560" rx="150" ry="60"/><ellipse cx="1260" cy="580" rx="150" ry="60"/>
-      <ellipse cx="1260" cy="600" rx="150" ry="60"/><ellipse cx="1260" cy="620" rx="150" ry="60"/>
-    </g>
   </g>
 </svg>

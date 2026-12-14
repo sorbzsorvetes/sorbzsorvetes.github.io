@@ -221,8 +221,9 @@ dialog .card{border-radius:22px}
 /* fundo do site do cliente: ondas suaves tom sobre tom, rolam junto com a página */
 body.cliente{background:
     url(fundo-onda-topo.svg?v=1) top center/100% auto no-repeat,
-    url(fundo-onda-base.svg?v=1) bottom center/100% auto no-repeat,
+    url(fundo-onda-base.svg?v=2) bottom center/100% auto no-repeat,
+    url(fundo-onda-meio.svg?v=1) center 55vh/100% auto repeat-y,
     linear-gradient(180deg,#3d1d78 0%,#311668 40%,#26104f 100%);
   background-color:#26104f}
 body.cliente:before{display:none}
-@media (max-width:760px){body.cliente{background-size:260% auto,260% auto,auto}}
+@media (max-width:760px){body.cliente{background-size:260% auto,260% auto,260% auto,auto}}
