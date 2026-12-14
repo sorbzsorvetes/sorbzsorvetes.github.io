@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel Sorbz</title>
+<meta name="theme-color" content="#3b0f7a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="./"><span class="logo">Sorb<span class="z">z</span></span><span class="selo">Painel</span></a>
+    <button class="btn fantasma peq oculto" id="bSair">Sair</button>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="telaLogin" class="secao" style="max-width:420px;margin:0 auto">
+    <div class="card">
+      <h2 class="display" id="lTitulo" style="font-size:1.8rem;margin-bottom:6px">Entrar</h2>
+      <p id="lSub" style="color:var(--suave);margin-bottom:16px">Digite o PIN do painel.</p>
+      <form id="fLogin">
+        <label for="pin">PIN</label>
+        <input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" required>
+        <div id="boxPin2" class="oculto" style="margin-top:12px">
+          <label for="pin2">Repita o PIN</label>
+          <input id="pin2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+        </div>
+        <button class="btn" style="width:100%;margin-top:16px" id="bLogin">Entrar</button>
+      </form>
+      <div class="msg" id="mLogin"></div>
+    </div>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="telaPainel" class="oculto">
+    <div class="abas" id="abas">
+      <button class="aba ativa" data-aba="caixa">🧾 Caixa</button>
+      <button class="aba" data-aba="clientes">👥 Clientes</button>
+      <button class="aba" data-aba="novidades">📣 Novidades</button>
+      <button class="aba" data-aba="historico">🕘 Histórico</button>
+      <button class="aba" data-aba="ajustes">⚙️ Ajustes</button>
+    </div>
+
+    <!-- CAIXA -->
+    <div data-painel="caixa">
+      <div class="grid2">
+        <div class="card">
+          <h3 class="display" style="font-size:1.5rem;margin-bottom:14px">Registrar compra</h3>
+          <form id="fCompra">
+            <label for="cTel">Celular do cliente</label>
+            <input id="cTel" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" required>
+            <div class="msg" id="cInfo" style="margin-top:8px"></div>
+            <div id="boxNome" class="oculto" style="margin-top:8px">
+              <label for="cNome">Nome (cliente novo)</label>
+              <input id="cNome" placeholder="Nome e sobrenome">
+            </div>
+            <label for="cValor" style="margin-top:12px">Valor da compra (R$)</label>
+            <input id="cValor" inputmode="decimal" placeholder="0,00" required>
+            <div class="msg" id="cPrev" style="color:var(--amarelo)"></div>
+            <button class="btn" style="width:100%;margin-top:8px" id="bCompra">Registrar compra</button>
+          </form>
+          <div class="msg" id="mCompra"></div>
+        </div>
+        <div>
+          <div id="cResumo" class="fidelidade">
+            <div class="cab"><div><div class="ola" id="rNome">Cartão do cliente</div><small id="rTel">Digite um celular ao lado</small></div><span class="logo">Sorb<span class="z">z</span></span></div>
+            <div class="carimbos" id="rCarimbos"></div>
+            <div class="info"><span id="rTexto"></span><small id="rSaldo"></small></div>
+            <button class="btn amarelo oculto" id="bResgatar" style="margin-top:14px;width:100%;position:relative;z-index:1">🎁 Resgatar prêmio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div data-painel="clientes" class="oculto">
+      <div class="card">
+        <div class="linha" style="margin-bottom:12px">
+          <div><label for="busca">Buscar</label><input id="busca" placeholder="Nome ou celular"></div>
+          <button class="btn fantasma" id="bRecarregar">↻ Atualizar</button>
+        </div>
+        <p id="cTotais" style="color:var(--suave);margin-bottom:8px"></p>
+        <div class="tabela-rolagem"><table>
+          <thead><tr><th>Cliente</th><th>Celular</th><th>Carimbos</th><th>Saldo</th><th>Prêmios</th><th>Última visita</th></tr></thead>
+          <tbody id="tClientes"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- NOVIDADES -->
+    <div data-painel="novidades" class="oculto">
+      <div class="grid2">
+        <div class="card">
+          <h3 class="display" style="font-size:1.5rem;margin-bottom:14px" id="nTitulo">Nova publicação</h3>
+          <form id="fNovidade">
+            <input type="hidden" id="nId">
+            <label for="nTit">Título</label><input id="nTit" required>
+            <label for="nTxt" style="margin-top:12px">Texto</label><textarea id="nTxt"></textarea>
+            <label for="nImg" style="margin-top:12px">Link da imagem (opcional)</label><input id="nImg" placeholder="https://…">
+            <div class="linha" style="margin-top:14px">
+              <button class="btn" id="bNovidade">Publicar</button>
+              <button class="btn fantasma oculto" type="button" id="bCancelaEd">Cancelar edição</button>
+            </div>
+          </form>
+          <div class="msg" id="mNovidade"></div>
+        </div>
+        <div class="card"><h3 class="display" style="font-size:1.5rem;margin-bottom:10px">Publicadas</h3><div id="lNovidades"></div></div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div data-painel="historico" class="oculto">
+      <div class="card"><div class="tabela-rolagem"><table>
+        <thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Valor</th><th>Carimbos</th></tr></thead>
+        <tbody id="tHist"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- AJUSTES -->
+    <div data-painel="ajustes" class="oculto">
+      <div class="grid2">
+        <form class="card" id="fConfig">
+          <h3 class="display" style="font-size:1.5rem;margin-bottom:14px">Regras e loja</h3>
+          <div class="linha">
+            <div><label>R$ por carimbo</label><input id="kVALOR_POR_CARIMBO" inputmode="decimal"></div>
+            <div><label>Carimbos p/ prêmio</label><input id="kCARIMBOS_PREMIO" inputmode="numeric"></div>
+          </div>
+          <label style="margin-top:12px">Prêmio</label><input id="kPREMIO">
+          <label style="margin-top:12px">WhatsApp (com 55 e DDD)</label><input id="kWHATSAPP">
+          <label style="margin-top:12px">Instagram (sem @)</label><input id="kINSTAGRAM">
+          <label style="margin-top:12px">Endereço</label><input id="kENDERECO">
+          <label style="margin-top:12px">Horário</label><input id="kHORARIO">
+          <button class="btn" style="margin-top:16px">Salvar</button>
+          <div class="msg" id="mConfig"></div>
+        </form>
+        <div>
+          <form class="card" id="fPin">
+            <h3 class="display" style="font-size:1.5rem;margin-bottom:14px">Trocar PIN</h3>
+            <label>Novo PIN (4 a 8 números)</label><input id="novoPin" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password">
+            <button class="btn ciano" style="margin-top:14px">Trocar PIN</button>
+            <div class="msg" id="mPin"></div>
+          </form>
+          <div class="card" style="margin-top:16px">
+            <h3 class="display" style="font-size:1.5rem;margin-bottom:8px">Planilha</h3>
+            <p style="color:var(--suave);margin-bottom:12px">Todos os dados ficam na sua Planilha Google.</p>
+            <button class="btn fantasma" id="bPlanilha">Abrir planilha</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- detalhe do cliente -->
+<dialog id="dCliente"><div class="card">
+  <h3 class="display" style="font-size:1.6rem" id="dNomeTit"></h3>
+  <p style="color:var(--suave);margin-bottom:14px" id="dTel"></p>
+  <div class="linha">
+    <div><label>Nome</label><input id="dNome"></div>
+    <div style="flex:0 0 110px"><label>Carimbos</label><input id="dCarimbos" inputmode="numeric"></div>
+  </div>
+  <div class="linha" style="margin-top:14px">
+    <button class="btn" id="dSalvar">Salvar</button>
+    <button class="btn amarelo" id="dResgatar">🎁 Resgatar</button>
+    <a class="btn ciano" id="dWhats" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="btn fantasma" id="dFechar">Fechar</button>
+  </div>
+  <div class="msg" id="dMsg"></div>
+  <div class="tabela-rolagem" style="margin-top:8px;max-height:230px;overflow:auto"><table><tbody id="dHist"></tbody></table></div>
+</div></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = window.SORBZ_API;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const soDig = t => String(t || '').replace(/\D/g, '');
+const dt = d => d ? new Date(d).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+const esc = s => { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; };
+function mascara(v) {
+  const d = soDig(v).slice(-11);
+  if (d.length <= 2) return d;
+  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); }
+function msg(el, t, tipo) { el.className = 'msg ' + (tipo || ''); el.textContent = t || ''; }
+
+let PIN = '', CFG = {}, CLIENTES = [], NOVS = [], ATUAL = null;
+try { PIN = sessionStorage.getItem('sorbz_pin') || ''; } catch (_) {}
+
+async function api(a, dados = {}) {
+  if (!API || API.startsWith('COLE')) throw new Error('Configure a URL do Apps Script em config.js');
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ a, pin: PIN }, dados)) }).then(r => r.json());
+  if (!r.ok) {
+    if (/PIN incorreto/.test(r.erro) && a !== 'login') sair();
+    throw new Error(r.erro);
+  }
+  return r;
+}
+async function ocupado(btn, fn) {
+  const txt = btn.innerHTML; btn.disabled = true; btn.innerHTML = '<span class="spin"></span>';
+  try { return await fn(); } finally { btn.disabled = false; btn.innerHTML = txt; }
+}
+
+/* ---------- login ---------- */
+let criando = false;
+async function iniciar() {
+  if (PIN) { try { const r = await api('login'); return entrar(r.config); } catch (_) { PIN = ''; } }
+  try {
+    const r = await api('temPin');
+    if (!r.temPin) {
+      criando = true;
+      $('#lTitulo').textContent = 'Criar PIN'; $('#lSub').textContent = 'Primeiro acesso: crie um PIN de 4 a 8 números para proteger o painel.';
+      $('#boxPin2').classList.remove('oculto'); $('#bLogin').textContent = 'Criar PIN e entrar'; $('#pin').autocomplete = 'new-password';
+    }
+  } catch (e) { msg($('#mLogin'), e.message, 'erro'); }
+}
+$('#fLogin').addEventListener('submit', e => {
+  e.preventDefault();
+  ocupado($('#bLogin'), async () => {
+    try {
+      const p = $('#pin').value.trim();
+      if (criando) {
+        if (p !== $('#pin2').value.trim()) throw new Error('Os PINs não conferem.');
+        await api('criarPin', { novoPin: p });
+      }
+      PIN = p;
+      const r = await api('login');
+      try { sessionStorage.setItem('sorbz_pin', PIN); } catch (_) {}
+      entrar(r.config);
+    } catch (err) { PIN = ''; msg($('#mLogin'), err.message, 'erro'); }
+  });
+});
+function entrar(cfg) {
+  CFG = cfg;
+  $('#telaLogin').classList.add('oculto'); $('#telaPainel').classList.remove('oculto'); $('#bSair').classList.remove('oculto');
+  preencheConfig(); resumo(null); $('#cTel').focus();
+}
+function sair() { PIN = ''; try { sessionStorage.removeItem('sorbz_pin'); } catch (_) {} location.reload(); }
+$('#bSair').onclick = sair;
+
+/* ---------- abas ---------- */
+$('#abas').addEventListener('click', e => {
+  const b = e.target.closest('.aba'); if (!b) return;
+  $$('.aba').forEach(x => x.classList.toggle('ativa', x === b));
+  $$('[data-painel]').forEach(p => p.classList.toggle('oculto', p.dataset.painel !== b.dataset.aba));
+  ({ clientes: carregaClientes, novidades: carregaNovidades, historico: carregaHist })[b.dataset.aba]?.();
+});
+
+/* ---------- caixa ---------- */
+function resumo(c) {
+  ATUAL = c;
+  const meta = Number(CFG.CARIMBOS_PREMIO) || 5;
+  const n = c ? c.carimbos : 0;
+  const total = Math.max(meta, n);
+  $('#rNome').textContent = c ? (c.nome || 'Cliente') : (soDig($('#cTel').value).length >= 10 ? 'Cliente novo ✨' : 'Cartão do cliente');
+  $('#rTel').textContent = c ? mascara(c.tel) : 'Digite um celular ao lado';
+  $('#rCarimbos').style.setProperty('--n', Math.min(total, 10));
+  $('#rCarimbos').innerHTML = Array.from({ length: Math.min(total, 10) }, (_, i) => `<div class="carimbo ${i < n ? 'cheio' : ''}">${i < n ? '🍦' : ''}</div>`).join('');
+  $('#rTexto').textContent = c ? `${n} carimbo(s) · meta ${meta}` : '';
+  $('#rSaldo').textContent = c ? `${brl(c.saldo)} acumulados · ${c.resgates} prêmio(s) resgatado(s)` : '';
+  $('#bResgatar').classList.toggle('oculto', !(c && n >= meta));
+}
+let tBusca;
+$('#cTel').addEventListener('input', e => {
+  e.target.value = mascara(e.target.value);
+  clearTimeout(tBusca);
+  const tel = soDig(e.target.value);
+  $('#boxNome').classList.add('oculto'); msg($('#cInfo'), '');
+  if (tel.length < 10) { resumo(null); return; }
+  tBusca = setTimeout(async () => {
+    msg($('#cInfo'), 'Procurando…');
+    try {
+      const r = await api('cliente', { tel });
+      if (soDig($('#cTel').value) !== tel) return;
+      if (r.cliente) { msg($('#cInfo'), '✓ ' + r.cliente.nome, 'ok'); resumo(r.cliente); }
+      else { msg($('#cInfo'), 'Cliente novo — informe o nome.', ''); $('#boxNome').classList.remove('oculto'); resumo(null); }
+    } catch (err) { msg($('#cInfo'), err.message, 'erro'); }
+  }, 450);
+});
+function previa() {
+  const v = Number($('#cValor').value.replace(/\./g, '').replace(',', '.')) || 0;
+  if (!v) return msg($('#cPrev'), '');
+  const saldo = ATUAL ? ATUAL.saldo : 0, por = Number(CFG.VALOR_POR_CARIMBO) || 100;
+  const g = Math.floor((saldo + v) / por);
+  $('#cPrev').textContent = `→ ${g} carimbo(s) nesta compra · sobra ${brl((saldo + v) - g * por)}`;
+}
+$('#cValor').addEventListener('input', previa);
+$('#fCompra').addEventListener('submit', e => {
+  e.preventDefault();
+  ocupado($('#bCompra'), async () => {
+    try {
+      const r = await api('compra', { tel: soDig($('#cTel').value), valor: $('#cValor').value.replace(/\./g, ''), nome: $('#cNome').value });
+      resumo(r.cliente);
+      msg($('#mCompra'), r.ganhos ? `+${r.ganhos} carimbo(s) para ${r.cliente.nome}! 🍦` : `Compra registrada. ${brl(r.cliente.saldo)} acumulados.`, 'ok');
+      $('#cValor').value = ''; $('#cNome').value = ''; $('#boxNome').classList.add('oculto'); msg($('#cPrev'), ''); msg($('#cInfo'), '✓ ' + r.cliente.nome, 'ok');
+      CLIENTES = [];
+    } catch (err) { msg($('#mCompra'), err.message, 'erro'); }
+  });
+});
+$('#bResgatar').onclick = () => resgatar(ATUAL, $('#bResgatar'), c => { resumo(c); msg($('#mCompra'), `Prêmio entregue para ${c.nome}! 🎁`, 'ok'); });
+
+async function resgatar(c, btn, depois) {
+  if (!c) return;
+  await ocupado(btn, async () => {
+    try { const r = await api('resgatar', { tel: c.tel }); toast('Prêmio resgatado 🎁'); CLIENTES = []; depois(r.cliente); }
+    catch (err) { toast(err.message); }
+  });
+}
+
+/* ---------- clientes ---------- */
+async function carregaClientes(forcar) {
+  if (CLIENTES.length && !forcar) return renderClientes();
+  $('#tClientes').innerHTML = '<tr><td colspan="6" class="vazio">Carregando…</td></tr>';
+  try { CLIENTES = (await api('clientes')).clientes; renderClientes(); }
+  catch (err) { $('#tClientes').innerHTML = `<tr><td colspan="6" class="vazio">${esc(err.message)}</td></tr>`; }
+}
+function renderClientes() {
+  const q = $('#busca').value.trim().toLowerCase(), qd = soDig(q);
+  const meta = Number(CFG.CARIMBOS_PREMIO) || 5;
+  const lista = CLIENTES.filter(c => !q || String(c.nome).toLowerCase().includes(q) || (qd && c.tel.includes(qd)))
+    .sort((a, b) => (b.ultima || '').localeCompare(a.ultima || ''));
+  const prontos = CLIENTES.filter(c => c.carimbos >= meta).length;
+  $('#cTotais').textContent = `${CLIENTES.length} cliente(s) · ${prontos} com prêmio disponível`;
+  $('#tClientes').innerHTML = lista.map(c => `
+    <tr class="clic" data-tel="${c.tel}">
+      <td><b>${esc(c.nome)}</b></td><td>${mascara(c.tel)}</td>
+      <td><span class="tag ${c.carimbos >= meta ? 'am' : 'ci'}">${c.carimbos}/${meta}${c.carimbos >= meta ? ' 🎁' : ''}</span></td>
+      <td>${brl(c.saldo)}</td><td>${c.resgates}</td><td>${dt(c.ultima)}</td>
+    </tr>`).join('') || '<tr><td colspan="6" class="vazio">Nenhum cliente.</td></tr>';
+}
+$('#busca').addEventListener('input', renderClientes);
+$('#bRecarregar').onclick = () => carregaClientes(true);
+$('#tClientes').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-tel]'); if (!tr) return;
+  abrirCliente(CLIENTES.find(c => c.tel === tr.dataset.tel));
+});
+async function abrirCliente(c) {
+  ATUAL_D = c;
+  $('#dNomeTit').textContent = c.nome; $('#dTel').textContent = mascara(c.tel);
+  $('#dNome').value = c.nome; $('#dCarimbos').value = c.carimbos;
+  $('#dWhats').href = 'https://wa.me/55' + c.tel;
+  $('#dResgatar').disabled = c.carimbos < (Number(CFG.CARIMBOS_PREMIO) || 5);
+  msg($('#dMsg'), ''); $('#dHist').innerHTML = '<tr><td class="vazio">Carregando histórico…</td></tr>';
+  $('#dCliente').showModal();
+  try { const r = await api('historico', { tel: c.tel }); $('#dHist').innerHTML = linhasHist(r.historico, false) || '<tr><td class="vazio">Sem histórico.</td></tr>'; }
+  catch (err) { $('#dHist').innerHTML = `<tr><td>${esc(err.message)}</td></tr>`; }
+}
+let ATUAL_D = null;
+$('#dFechar').onclick = () => $('#dCliente').close();
+$('#dSalvar').onclick = () => ocupado($('#dSalvar'), async () => {
+  try {
+    await api('editarCliente', { tel: ATUAL_D.tel, nome: $('#dNome').value, carimbos: $('#dCarimbos').value });
+    toast('Cliente atualizado'); $('#dCliente').close(); carregaClientes(true);
+  } catch (err) { msg($('#dMsg'), err.message, 'erro'); }
+});
+$('#dResgatar').onclick = () => resgatar(ATUAL_D, $('#dResgatar'), () => { $('#dCliente').close(); carregaClientes(true); });
+
+/* ---------- histórico ---------- */
+const TAGS = { Compra: 'ci', Resgate: 'am', Cadastro: 'ro', Ajuste: 'cz' };
+function linhasHist(h, comNome = true) {
+  return h.map(x => `<tr><td>${dt(x.data)}</td>${comNome ? `<td>${esc(x.nome)}<br><small style="color:var(--suave)">${mascara(x.tel)}</small></td>` : ''}
+    <td><span class="tag ${TAGS[x.tipo] || 'cz'}">${esc(x.tipo)}</span></td><td>${x.valor !== '' ? brl(x.valor) : ''}</td>
+    <td>${x.carimbos !== '' ? (x.carimbos > 0 ? '+' : '') + x.carimbos : ''}</td></tr>`).join('');
+}
+async function carregaHist() {
+  $('#tHist').innerHTML = '<tr><td colspan="5" class="vazio">Carregando…</td></tr>';
+  try { const r = await api('historico'); $('#tHist').innerHTML = linhasHist(r.historico) || '<tr><td colspan="5" class="vazio">Nada ainda.</td></tr>'; }
+  catch (err) { $('#tHist').innerHTML = `<tr><td colspan="5" class="vazio">${esc(err.message)}</td></tr>`; }
+}
+
+/* ---------- novidades ---------- */
+async function carregaNovidades() {
+  $('#lNovidades').innerHTML = '<div class="vazio">Carregando…</div>';
+  try { NOVS = (await api('novidades')).novidades; renderNovs(); }
+  catch (err) { $('#lNovidades').innerHTML = `<div class="vazio">${esc(err.message)}</div>`; }
+}
+function renderNovs() {
+  $('#lNovidades').innerHTML = NOVS.map(n => `
+    <div style="padding:12px 0;border-bottom:1px solid var(--borda)">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <b>${esc(n.titulo)}</b><span class="tag ${n.ativo ? 'ci' : 'cz'}">${n.ativo ? 'No ar' : 'Oculta'}</span>
+      </div>
+      <small style="color:var(--suave)">${dt(n.data)}</small>
+      <div class="linha" style="margin-top:8px;gap:6px">
+        <button class="btn fantasma peq" data-ed="${n.id}">Editar</button>
+        <button class="btn fantasma peq" data-tg="${n.id}">${n.ativo ? 'Ocultar' : 'Mostrar'}</button>
+        <button class="btn fantasma peq" data-del="${n.id}">Excluir</button>
+      </div>
+    </div>`).join('') || '<div class="vazio">Nenhuma publicação ainda.</div>';
+}
+$('#lNovidades').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.ed) {
+    const n = NOVS.find(x => x.id === b.dataset.ed);
+    $('#nId').value = n.id; $('#nTit').value = n.titulo; $('#nTxt').value = n.texto; $('#nImg').value = n.imagem || '';
+    $('#nTitulo').textContent = 'Editar publicação'; $('#bNovidade').textContent = 'Salvar'; $('#bCancelaEd').classList.remove('oculto');
+    return;
+  }
+  if (b.dataset.del && !b.dataset.conf) { b.dataset.conf = 1; b.textContent = 'Confirmar?'; return; }
+  await ocupado(b, async () => {
+    try {
+      if (b.dataset.tg) await api('alternarNovidade', { id: b.dataset.tg });
+      if (b.dataset.del) await api('excluirNovidade', { id: b.dataset.del });
+      await carregaNovidades();
+    } catch (err) { toast(err.message); }
+  });
+});
+function limpaNov() {
+  $('#fNovidade').reset(); $('#nId').value = '';
+  $('#nTitulo').textContent = 'Nova publicação'; $('#bNovidade').textContent = 'Publicar'; $('#bCancelaEd').classList.add('oculto');
+}
+$('#bCancelaEd').onclick = limpaNov;
+$('#fNovidade').addEventListener('submit', e => {
+  e.preventDefault();
+  ocupado($('#bNovidade'), async () => {
+    try {
+      await api('salvarNovidade', { id: $('#nId').value, titulo: $('#nTit').value, texto: $('#nTxt').value, imagem: $('#nImg').value.trim() });
+      limpaNov(); msg($('#mNovidade'), 'Publicado! Já aparece no site.', 'ok'); carregaNovidades();
+    } catch (err) { msg($('#mNovidade'), err.message, 'erro'); }
+  });
+});
+
+/* ---------- ajustes ---------- */
+const CHAVES = ['VALOR_POR_CARIMBO', 'CARIMBOS_PREMIO', 'PREMIO', 'WHATSAPP', 'INSTAGRAM', 'ENDERECO', 'HORARIO'];
+function preencheConfig() { CHAVES.forEach(k => $('#k' + k).value = CFG[k] ?? ''); }
+$('#fConfig').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  ocupado(btn, async () => {
+    try {
+      const config = {}; CHAVES.forEach(k => config[k] = $('#k' + k).value.trim());
+      config.VALOR_POR_CARIMBO = Number(config.VALOR_POR_CARIMBO.replace(',', '.')) || 100;
+      config.CARIMBOS_PREMIO = parseInt(config.CARIMBOS_PREMIO, 10) || 5;
+      CFG = (await api('salvarConfig', { config })).config; preencheConfig();
+      msg($('#mConfig'), 'Salvo!', 'ok');
+    } catch (err) { msg($('#mConfig'), err.message, 'erro'); }
+  });
+});
+$('#fPin').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  ocupado(btn, async () => {
+    try {
+      const novo = $('#novoPin').value.trim();
+      await api('trocarPin', { novoPin: novo });
+      PIN = novo; try { sessionStorage.setItem('sorbz_pin', PIN); } catch (_) {}
+      $('#novoPin').value = ''; msg($('#mPin'), 'PIN trocado!', 'ok');
+    } catch (err) { msg($('#mPin'), err.message, 'erro'); }
+  });
+});
+$('#bPlanilha').onclick = e => ocupado(e.currentTarget, async () => {
+  try { window.open((await api('planilha')).url, '_blank'); } catch (err) { toast(err.message); }
+});
+
+iniciar();
+</script>
+</body>
+</html>

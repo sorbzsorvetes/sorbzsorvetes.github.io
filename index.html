@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorbz Sorvetes · Cartão Fidelidade</title>
+<meta name="description" content="Sorbz Sorvetes Gourmet — gelateria artesanal em Osasco. Consulte seus carimbos do cartão fidelidade e veja as novidades.">
+<meta name="theme-color" content="#3b0f7a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="#">
+      <img class="logo-img" src="logo.png" alt="" onerror="this.remove()">
+      <span class="logo">Sorb<span class="z">z</span></span>
+    </a>
+    <nav><a href="#cartao">Meu cartão</a><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#visite">Visite</a></nav>
+  </header>
+
+  <section class="hero">
+    <span class="selo">Sorvetes Gourmet</span>
+    <div class="logo">Sorb<span class="z">z</span></div>
+    <p class="sub">Gelateria artesanal com sabores exclusivos e extremamente diferenciados.</p>
+    <h1>A cada <b id="hValor">R$100</b>, um carimbo. Com <b id="hMeta">5</b>, você ganha <b id="hPremio">um pote de 2L Creamy</b>!</h1>
+  </section>
+
+  <section class="secao" id="cartao">
+    <div class="card">
+      <form id="fConsulta" class="linha" autocomplete="on">
+        <div>
+          <label for="tel">Seu celular (WhatsApp)</label>
+          <input id="tel" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" required>
+        </div>
+        <button class="btn" id="bConsulta">Ver meus carimbos</button>
+      </form>
+      <div class="msg" id="mConsulta"></div>
+
+      <div id="cartaoCliente" class="fidelidade oculto" style="margin-top:18px">
+        <div class="cab">
+          <div><div class="ola" id="cOla">Olá!</div><small>Seu cartão fidelidade</small></div>
+          <span class="logo">Sorb<span class="z">z</span></span>
+        </div>
+        <div class="carimbos" id="cCarimbos"></div>
+        <div class="barra"><i id="cBarra" style="width:0"></i></div>
+        <div class="info"><span id="cTexto"></span><small id="cSaldo"></small></div>
+        <div class="premio-pronto oculto" id="cPremio"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="como">
+    <h2>Como <span>funciona</span></h2>
+    <div class="regras">
+      <div class="card regra"><div class="ic">🛒</div><h3>Compre</h3><p>Informe seu celular no caixa a cada compra.</p></div>
+      <div class="card regra"><div class="ic">⭐</div><h3>Acumule</h3><p id="rAcumule">Cada R$100 em compras vira 1 carimbo. O troco fica guardado pro próximo.</p></div>
+      <div class="card regra"><div class="ic">🎁</div><h3>Ganhe</h3><p id="rGanhe">Completou 5 carimbos? Seu pote de 2L da linha Creamy é por nossa conta.</p></div>
+    </div>
+  </section>
+
+  <section class="secao" id="novidades">
+    <h2>Novi<span>dades</span></h2>
+    <div class="posts" id="posts"><div class="vazio">Carregando…</div></div>
+  </section>
+
+  <footer class="rodape" id="visite">
+    <div class="grade">
+      <div><b>📍 Endereço</b><span id="fEnd">Av. Santo Antônio, 771 — Osasco/SP</span></div>
+      <div><b>🕛 Horário</b><span id="fHor">Todos os dias e feriados, das 12h às 21h</span></div>
+      <div><b>📲 Fale com a gente</b><a id="fWhats" href="https://wa.me/5511992416163" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a id="fInsta" href="https://instagram.com/sorbzsorvetes" target="_blank" rel="noopener">@sorbzsorvetes</a></div>
+    </div>
+    <p style="margin-top:22px;font-size:.85rem">© <span id="ano"></span> Sorbz Sorvetes Gourmet</p>
+  </footer>
+</div>
+
+<a class="whats" id="btnWhats" href="https://wa.me/5511992416163" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.9 1.5 5.9 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5C5.2 9.8 10 5.1 16 5.1s10.8 4.7 10.8 10.5S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+const API = window.SORBZ_API;
+const $ = s => document.querySelector(s);
+const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const soDig = t => String(t).replace(/\D/g, '');
+let CFG = { VALOR_POR_CARIMBO: 100, CARIMBOS_PREMIO: 5, PREMIO: 'um pote de 2L da linha Creamy' };
+$('#ano').textContent = new Date().getFullYear();
+
+function mascara(v) {
+  const d = soDig(v).slice(0, 11);
+  if (d.length <= 2) return d;
+  if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+}
+$('#tel').addEventListener('input', e => e.target.value = mascara(e.target.value));
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; }
+
+function aplicaConfig(c) {
+  CFG = Object.assign(CFG, c);
+  $('#hValor').textContent = brl(CFG.VALOR_POR_CARIMBO).replace(',00', '');
+  $('#hMeta').textContent = CFG.CARIMBOS_PREMIO;
+  $('#hPremio').textContent = CFG.PREMIO;
+  $('#rAcumule').textContent = `Cada ${brl(CFG.VALOR_POR_CARIMBO).replace(',00', '')} em compras vira 1 carimbo. O que sobrar fica guardado pro próximo.`;
+  $('#rGanhe').textContent = `Completou ${CFG.CARIMBOS_PREMIO} carimbos? Você ganha ${CFG.PREMIO}!`;
+  if (CFG.ENDERECO) $('#fEnd').textContent = CFG.ENDERECO;
+  if (CFG.HORARIO) $('#fHor').textContent = CFG.HORARIO;
+  if (CFG.WHATSAPP) { const w = 'https://wa.me/' + soDig(CFG.WHATSAPP); $('#fWhats').href = w; $('#btnWhats').href = w; }
+  if (CFG.INSTAGRAM) { $('#fInsta').href = 'https://instagram.com/' + CFG.INSTAGRAM; $('#fInsta').textContent = '@' + CFG.INSTAGRAM; }
+}
+
+function renderPosts(lista) {
+  const el = $('#posts');
+  if (!lista || !lista.length) { el.innerHTML = '<div class="vazio">Em breve, novidades fresquinhas por aqui 🍨</div>'; return; }
+  el.innerHTML = lista.map(p => `
+    <article class="card post">
+      ${p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      <div class="corpo">
+        <time>${p.data ? new Date(p.data).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }) : ''}</time>
+        <h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
+      </div>
+    </article>`).join('');
+}
+
+function renderCartao(c) {
+  const meta = c.meta, n = c.carimbos;
+  const mostrar = Math.max(meta, n >= meta ? meta : 0);
+  const cheios = Math.min(n, meta);
+  $('#cOla').textContent = c.nome ? `Olá, ${c.nome}!` : 'Olá!';
+  $('#cCarimbos').style.setProperty('--n', mostrar);
+  $('#cCarimbos').innerHTML = Array.from({ length: mostrar }, (_, i) =>
+    `<div class="carimbo ${i < cheios ? 'cheio' : ''}" style="animation-delay:${i * 90}ms">${i < cheios ? '🍦' : ''}</div>`).join('');
+  setTimeout(() => $('#cBarra').style.width = (cheios / meta * 100) + '%', 60);
+  const faltam = Math.max(0, meta - n);
+  $('#cTexto').textContent = faltam ? `${n} de ${meta} carimbos · faltam ${faltam}` : `${n} carimbos — cartão completo!`;
+  const falta = c.valorPorCarimbo - c.saldo;
+  $('#cSaldo').textContent = `${brl(c.saldo)} acumulados · faltam ${brl(falta)} para o próximo carimbo` +
+    (c.resgates ? ` · ${c.resgates} prêmio(s) já resgatado(s) 🎉` : '');
+  const pp = $('#cPremio');
+  if (n >= meta) { pp.textContent = `🎁 Você já pode resgatar ${c.premio}! É só pedir no caixa.`; pp.classList.remove('oculto'); }
+  else pp.classList.add('oculto');
+  $('#cartaoCliente').classList.remove('oculto');
+}
+
+$('#fConsulta').addEventListener('submit', async e => {
+  e.preventDefault();
+  const tel = soDig($('#tel').value), m = $('#mConsulta'), b = $('#bConsulta');
+  m.className = 'msg'; m.textContent = '';
+  if (tel.length < 10) { m.className = 'msg erro'; m.textContent = 'Digite o celular com DDD.'; return; }
+  b.disabled = true; b.innerHTML = '<span class="spin"></span> Buscando';
+  try {
+    const r = await fetch(`${API}?a=consulta&tel=${tel}`).then(r => r.json());
+    if (!r.ok) { $('#cartaoCliente').classList.add('oculto'); m.className = 'msg erro'; m.textContent = r.erro; return; }
+    try { localStorage.setItem('sorbz_tel', tel); } catch (_) {}
+    renderCartao(r.cliente);
+  } catch (err) {
+    m.className = 'msg erro'; m.textContent = 'Não foi possível consultar agora. Tente de novo em instantes.';
+  } finally { b.disabled = false; b.textContent = 'Ver meus carimbos'; }
+});
+
+(async () => {
+  try { const t = localStorage.getItem('sorbz_tel'); if (t) $('#tel').value = mascara(t); } catch (_) {}
+  if (!API || API.startsWith('COLE')) { renderPosts([]); return; }
+  try {
+    const r = await fetch(`${API}?a=info`).then(r => r.json());
+    if (r.ok) { aplicaConfig(r.config); renderPosts(r.novidades); } else renderPosts([]);
+  } catch (_) { renderPosts([]); }
+})();
+</script>
+</body>
+</html>
