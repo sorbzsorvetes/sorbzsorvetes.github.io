@@ -219,13 +219,13 @@ dialog::backdrop{background:rgba(10,2,25,.7);backdrop-filter:blur(3px)}
 dialog .card{border-radius:22px}
 
 /* fundo do site do cliente: ondas (baseado na arte da Sorbz) */
-body.cliente{background:radial-gradient(ellipse at 50% 40%,#5d3a96 0%,#47297c 45%,#2a1156 100%) fixed;background-color:#2a1156}
-body.cliente:before{opacity:.07}
+body.cliente{background:radial-gradient(ellipse at 50% 35%,#4f2a8f 0%,#3a1c72 45%,#230c4f 100%) fixed;background-color:#230c4f}
+body.cliente:before{opacity:.05}
 body.cliente:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:url(fundo-topo.svg?v=1) top center/100% 92px no-repeat,
-    url(fundo-esq.svg?v=1) left center/auto 100% no-repeat,
-    url(fundo-dir.svg?v=1) right center/auto 100% no-repeat,
-    url(fundo-linhas.svg?v=1) center/cover no-repeat}
+  background:url(fundo-topo.svg?v=2) top center/100% 92px no-repeat,
+    url(fundo-esq.svg?v=2) left center/auto 100% no-repeat,
+    url(fundo-dir.svg?v=2) right center/auto 100% no-repeat,
+    url(fundo-linhas.svg?v=2) center/cover no-repeat}
 body.cliente .topo{padding-top:30px}
 @media (max-width:760px){
   body.cliente:after{background-size:100% 64px,auto 70%,auto 70%,cover;

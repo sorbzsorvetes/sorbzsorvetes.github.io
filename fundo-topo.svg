@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 140" preserveAspectRatio="none">
   <defs>
-    <filter id="s" x="-5%" y="-40%" width="110%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#12002e" flood-opacity=".5"/></filter>
+    <filter id="s" x="-5%" y="-40%" width="110%" height="200%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#12002e" flood-opacity=".35"/></filter>
   </defs>
-  <path filter="url(#s)" fill="#1fa8e0" d="M0 0 H1600 V70 C1480 110 1370 120 1250 95 C1120 68 1000 60 880 92 C760 124 640 118 520 88 C400 58 280 62 160 92 C100 106 50 100 0 70Z"/>
-  <path filter="url(#s)" fill="#ff2d95" d="M0 0 H1600 V30 C1500 60 1400 58 1300 40 C1180 18 1080 30 960 52 C840 74 720 66 600 44 C480 22 360 28 240 50 C150 66 70 58 0 30Z"/>
+  <path filter="url(#s)" fill="#3d2174" stroke="#3fe7f0" stroke-opacity=".2" stroke-width="1.5" d="M0 0 H1600 V70 C1480 110 1370 120 1250 95 C1120 68 1000 60 880 92 C760 124 640 118 520 88 C400 58 280 62 160 92 C100 106 50 100 0 70Z"/>
+  <path filter="url(#s)" fill="#4a2a8a" stroke="#ff2d95" stroke-opacity=".16" stroke-width="1.2" d="M0 0 H1600 V30 C1500 60 1400 58 1300 40 C1180 18 1080 30 960 52 C840 74 720 66 600 44 C480 22 360 28 240 50 C150 66 70 58 0 30Z"/>
 </svg>

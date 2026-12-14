@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 1000" preserveAspectRatio="xMaxYMid meet">
   <defs>
-    <filter id="s" x="-30%" y="-10%" width="160%" height="120%"><feDropShadow dx="-6" dy="0" stdDeviation="9" flood-color="#12002e" flood-opacity=".55"/></filter>
-    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e5aa8"/><stop offset=".35" stop-color="#f2b27a"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a8a"/></linearGradient>
-    <pattern id="listras" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="4" height="14" fill="#c9b8ec" opacity=".8"/></pattern>
+    <filter id="s" x="-30%" y="-10%" width="160%" height="120%"><feDropShadow dx="-6" dy="0" stdDeviation="9" flood-color="#12002e" flood-opacity=".35"/></filter>
+    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c2b8e"/><stop offset=".45" stop-color="#6a42b4"/><stop offset="1" stop-color="#55309c"/></linearGradient>
+    <pattern id="listras" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><rect width="3" height="14" fill="#a888e6" opacity=".35"/></pattern>
     <clipPath id="cp"><path d="M300 60 C250 90 215 160 232 250 C245 320 215 370 225 420 H300Z"/></clipPath>
   </defs>
-  <path filter="url(#s)" fill="#1fa8e0" d="M300 0 V780 C230 770 160 720 165 640 C170 560 120 470 175 380 C230 290 200 160 240 70 C255 35 275 10 300 0Z"/>
-  <path filter="url(#s)" fill="#ff2d95" d="M300 40 V700 C250 690 195 640 198 570 C202 490 160 420 205 340 C250 260 225 150 262 90 C275 65 288 50 300 40Z"/>
+  <path filter="url(#s)" fill="#3f2276" stroke="#3fe7f0" stroke-opacity=".22" stroke-width="2" d="M300 0 V780 C230 770 160 720 165 640 C170 560 120 470 175 380 C230 290 200 160 240 70 C255 35 275 10 300 0Z"/>
+  <path filter="url(#s)" fill="#4b2a8c" stroke="#ff2d95" stroke-opacity=".18" stroke-width="1.5" d="M300 40 V700 C250 690 195 640 198 570 C202 490 160 420 205 340 C250 260 225 150 262 90 C275 65 288 50 300 40Z"/>
   <path filter="url(#s)" fill="url(#sol)" d="M300 0 V640 C265 630 238 600 240 560 C243 500 215 450 248 390 C282 330 262 250 280 170 C288 120 295 60 300 0Z"/>
   <g clip-path="url(#cp)"><rect width="300" height="460" fill="url(#listras)" opacity=".7"/></g>
 </svg>
