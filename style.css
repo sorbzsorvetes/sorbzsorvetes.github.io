@@ -38,6 +38,8 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
 .insta-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
 .insta-item:hover img{transform:scale(1.06)}
 .insta-item i{position:absolute;top:8px;right:10px;font-style:normal;color:#fff;text-shadow:0 1px 6px #000}
+.insta-grid.fotos .insta-item{aspect-ratio:4/5}
+.insta-grid .insta-embed{flex:none}
 .insta-embeds{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .insta-embed{flex:0 0 min(300px,86vw);scroll-snap-align:start}
 .insta-embed .instagram-media{margin:0!important;min-width:0!important;width:100%!important;border-radius:16px!important}

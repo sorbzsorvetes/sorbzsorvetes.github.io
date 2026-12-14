@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -213,6 +213,19 @@ $('#bSairCli').onclick = e => { e.preventDefault(); deslogar(); };
 $('#loginBox').addEventListener('click', e => e.stopPropagation());
 document.addEventListener('click', () => abrirLogin(false));
 
+function igFallback(img) {
+  const l = img.dataset.link, box = img.parentElement;
+  const div = document.createElement('div');
+  div.className = 'insta-embed';
+  div.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${l}?utm_source=ig_embed" data-instgrm-version="14"><a href="${l}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote>`;
+  box.replaceWith(div);
+  clearTimeout(igFallback.t);
+  igFallback.t = setTimeout(() => {
+    if (window.instgrm) return window.instgrm.Embeds.process();
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s);
+  }, 100);
+}
+
 /* ---------- Instagram (feed JSON do Behold, com cache de 6h) ---------- */
 async function renderInsta() {
   const el = $('#instaGrid'), user = CFG.INSTAGRAM || 'sorbzsorvetes', perfil = 'https://instagram.com/' + user;
@@ -224,10 +237,10 @@ async function renderInsta() {
     .map(l => (l.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/) || [])).filter(m => m[2])
     .slice(0, 6).map(m => `https://www.instagram.com/${m[1]}/${m[2]}/`);
   if (!url && links.length) {
-    el.className = 'insta-embeds';
-    el.innerHTML = links.map(l => `<div class="insta-embed"><blockquote class="instagram-media" data-instgrm-permalink="${l}?utm_source=ig_embed" data-instgrm-version="14"><a href="${l}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote></div>`).join('');
-    if (window.instgrm) window.instgrm.Embeds.process();
-    else { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+    // só a imagem do post; se o Instagram bloquear a imagem, cai pro embed oficial
+    el.className = 'insta-grid fotos';
+    el.innerHTML = links.map(l => `<a class="insta-item" href="${l}" target="_blank" rel="noopener">
+      <img src="${l}media/?size=l" alt="Post da Sorbz no Instagram" loading="lazy" data-link="${l}" onerror="igFallback(this)"></a>`).join('');
     return;
   }
   if (!url) return vazio();
