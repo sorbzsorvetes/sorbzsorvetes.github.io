@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="config.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
@@ -20,45 +20,51 @@
       <img class="logo-img" src="logo.png" alt="" onerror="this.remove()">
       <span class="logo">Sorb<span class="z">z</span></span>
     </a>
-    <nav><a href="#cartao">Meu cartão</a><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#visite">Visite</a></nav>
+    <nav><a href="#como">Como funciona</a><a href="#novidades">Novidades</a><a href="#insta">Instagram</a><a href="#visite">Visite</a></nav>
+    <div class="conta">
+      <button class="btn peq" id="bEntrar">👤 Entrar</button>
+      <div class="loginbox oculto" id="loginBox">
+        <b class="display">Acesse seu cartão</b>
+        <form id="fConsulta" autocomplete="on">
+          <label for="tel">Seu celular (WhatsApp)</label>
+          <input id="tel" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" required>
+          <button class="btn" id="bConsulta" style="width:100%;margin-top:10px">Entrar</button>
+        </form>
+        <div class="msg" id="mConsulta"></div>
+        <a href="#" id="bSairCli" class="oculto sair">Sair</a>
+      </div>
+    </div>
   </header>
+
+  <section class="secao oculto" id="cartao" style="padding-top:6px">
+    <div id="cartaoCliente" class="fidelidade">
+      <div class="cab">
+        <div><div class="ola" id="cOla">Olá!</div><small>Seu cartão fidelidade</small></div>
+        <span class="logo">Sorb<span class="z">z</span></span>
+      </div>
+      <div class="carimbos" id="cCarimbos"></div>
+      <div class="barra"><i id="cBarra" style="width:0"></i></div>
+      <div class="info"><span id="cTexto"></span><small id="cSaldo"></small></div>
+      <div class="premio-pronto oculto" id="cPremio"></div>
+      <div class="qrbox">
+        <div class="qr" id="cQr"></div>
+        <div>
+          <b>Seu QR Sorbz</b>
+          <small>Mostre no caixa a cada compra e seus carimbos entram na hora. Salve na galeria!</small>
+          <a class="btn amarelo peq" id="cQrSalvar" download="meu-qr-sorbz.png">⬇ Salvar QR</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="hero">
     <span class="selo">Sorvetes Gourmet</span>
     <div class="logo">Sorb<span class="z">z</span></div>
     <p class="sub">Gelateria artesanal com sabores exclusivos e extremamente diferenciados.</p>
     <h1>A cada <b id="hValor">R$100</b>, um carimbo. Com <b id="hMeta">5</b>, você ganha <b id="hPremio">um pote de 2L Creamy</b>!</h1>
-  </section>
-
-  <section class="secao" id="cartao">
-    <div class="card">
-      <form id="fConsulta" class="linha" autocomplete="on">
-        <div>
-          <label for="tel">Seu celular (WhatsApp)</label>
-          <input id="tel" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" required>
-        </div>
-        <button class="btn" id="bConsulta">Ver meus carimbos</button>
-      </form>
-      <div class="msg" id="mConsulta"></div>
-
-      <div id="cartaoCliente" class="fidelidade oculto" style="margin-top:18px">
-        <div class="cab">
-          <div><div class="ola" id="cOla">Olá!</div><small>Seu cartão fidelidade</small></div>
-          <span class="logo">Sorb<span class="z">z</span></span>
-        </div>
-        <div class="carimbos" id="cCarimbos"></div>
-        <div class="barra"><i id="cBarra" style="width:0"></i></div>
-        <div class="info"><span id="cTexto"></span><small id="cSaldo"></small></div>
-        <div class="premio-pronto oculto" id="cPremio"></div>
-        <div class="qrbox">
-          <div class="qr" id="cQr"></div>
-          <div>
-            <b>Seu QR Sorbz</b>
-            <small>Mostre no caixa a cada compra e seus carimbos entram na hora. Salve na galeria pra ter sempre à mão!</small>
-            <a class="btn amarelo peq" id="cQrSalvar" download="meu-qr-sorbz.png">⬇ Salvar QR</a>
-          </div>
-        </div>
-      </div>
+    <div class="cta">
+      <button class="btn" id="bCta">🍦 Ver meu cartão</button>
+      <a class="btn fantasma" href="#insta">📸 Nosso Instagram</a>
     </div>
   </section>
 
@@ -74,6 +80,14 @@
   <section class="secao" id="novidades">
     <h2>Novi<span>dades</span></h2>
     <div class="posts" id="posts"><div class="vazio">Carregando…</div></div>
+  </section>
+
+  <section class="secao" id="insta">
+    <div class="insta-cab">
+      <h2>No <span>Instagram</span></h2>
+      <a class="btn fantasma peq" id="iSeguir" href="https://instagram.com/sorbzsorvetes" target="_blank" rel="noopener">Seguir @sorbzsorvetes</a>
+    </div>
+    <div class="insta-grid" id="instaGrid"></div>
   </section>
 
   <footer class="rodape" id="visite">
@@ -161,7 +175,74 @@ function renderCartao(c, tel) {
   const pp = $('#cPremio');
   if (n >= meta) { pp.textContent = `🎁 Você já pode resgatar ${c.premio}! É só pedir no caixa.`; pp.classList.remove('oculto'); }
   else pp.classList.add('oculto');
-  $('#cartaoCliente').classList.remove('oculto');
+  logado(c.nome);
+}
+
+/* ---------- login no topo ---------- */
+let LOGADO = false;
+const abrirLogin = (abrir = true) => {
+  $('#loginBox').classList.toggle('oculto', !abrir);
+  if (abrir && !LOGADO) setTimeout(() => $('#tel').focus(), 50);
+};
+function logado(nome) {
+  LOGADO = true;
+  $('#cartao').classList.remove('oculto');
+  $('#bEntrar').textContent = '🍦 ' + (nome || 'Meu cartão');
+  $('#fConsulta').classList.add('oculto'); $('#bSairCli').classList.remove('oculto');
+  $('#loginBox .display').textContent = 'Você está conectado';
+  $('#bCta').textContent = '🍦 Ver meu cartão';
+  abrirLogin(false);
+}
+function deslogar() {
+  LOGADO = false;
+  try { localStorage.removeItem('sorbz_tel'); } catch (_) {}
+  $('#cartao').classList.add('oculto');
+  $('#bEntrar').textContent = '👤 Entrar';
+  $('#fConsulta').classList.remove('oculto'); $('#bSairCli').classList.add('oculto');
+  $('#loginBox .display').textContent = 'Acesse seu cartão';
+  $('#tel').value = ''; abrirLogin(false);
+  history.replaceState(null, '', location.pathname);
+}
+$('#bEntrar').onclick = e => { e.stopPropagation(); $('#loginBox').classList.contains('oculto') ? abrirLogin() : abrirLogin(false); };
+$('#bCta').onclick = e => {
+  e.stopPropagation();
+  if (LOGADO) $('#cartao').scrollIntoView({ behavior: 'smooth' });
+  else { window.scrollTo({ top: 0, behavior: 'smooth' }); abrirLogin(); }
+};
+$('#bSairCli').onclick = e => { e.preventDefault(); deslogar(); };
+$('#loginBox').addEventListener('click', e => e.stopPropagation());
+document.addEventListener('click', () => abrirLogin(false));
+
+/* ---------- Instagram (feed JSON do Behold, com cache de 6h) ---------- */
+async function renderInsta() {
+  const el = $('#instaGrid'), user = CFG.INSTAGRAM || 'sorbzsorvetes', perfil = 'https://instagram.com/' + user;
+  $('#iSeguir').href = perfil; $('#iSeguir').textContent = 'Seguir @' + user;
+  const vazio = () => el.innerHTML = Array.from({ length: 6 }, (_, i) =>
+    `<a class="insta-item vazio-ig" href="${perfil}" target="_blank" rel="noopener"><span>${['🍦', '🍨', '🍧', '🍓', '🍫', '🥭'][i]}</span></a>`).join('');
+  const url = window.SORBZ_INSTA_FEED;
+  if (!url) return vazio();
+  let posts = null;
+  try {
+    const c = JSON.parse(localStorage.getItem('sorbz_ig') || 'null');
+    if (c && c.url === url && Date.now() - c.t < 6 * 3600e3) posts = c.posts;
+  } catch (_) {}
+  if (!posts) {
+    try {
+      const d = await fetch(url).then(r => r.json());
+      posts = (Array.isArray(d) ? d : d.posts || []).slice(0, 6).map(p => ({
+        link: p.permalink,
+        img: (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || (p.mediaType === 'VIDEO' ? p.thumbnailUrl : p.mediaUrl),
+        legenda: (p.prunedCaption || p.caption || '').slice(0, 120),
+        video: p.mediaType === 'VIDEO'
+      }));
+      try { localStorage.setItem('sorbz_ig', JSON.stringify({ url, t: Date.now(), posts })); } catch (_) {}
+    } catch (_) { return vazio(); }
+  }
+  if (!posts.length) return vazio();
+  el.innerHTML = posts.map(p => `
+    <a class="insta-item" href="${esc(p.link)}" target="_blank" rel="noopener" title="${esc(p.legenda)}">
+      <img src="${esc(p.img)}" alt="${esc(p.legenda)}" loading="lazy">${p.video ? '<i>▶</i>' : ''}
+    </a>`).join('');
 }
 
 $('#fConsulta').addEventListener('submit', async e => {
@@ -172,25 +253,26 @@ $('#fConsulta').addEventListener('submit', async e => {
   b.disabled = true; b.innerHTML = '<span class="spin"></span> Buscando';
   try {
     const r = await fetch(`${API}?a=consulta&tel=${tel}`).then(r => r.json());
-    if (!r.ok) { $('#cartaoCliente').classList.add('oculto'); m.className = 'msg erro'; m.textContent = r.erro; return; }
+    if (!r.ok) { m.className = 'msg erro'; m.textContent = r.erro; abrirLogin(); return; }
     try { localStorage.setItem('sorbz_tel', tel); } catch (_) {}
     renderCartao(r.cliente, tel);
+    if (e.isTrusted) setTimeout(() => $('#cartao').scrollIntoView({ behavior: 'smooth' }), 100);
   } catch (err) {
     m.className = 'msg erro'; m.textContent = 'Não foi possível consultar agora. Tente de novo em instantes.';
-  } finally { b.disabled = false; b.textContent = 'Ver meus carimbos'; }
+  } finally { b.disabled = false; b.textContent = 'Entrar'; }
 });
 
 (async () => {
   const telUrl = soDig(new URLSearchParams(location.search).get('tel'));
-  try { const t = telUrl || localStorage.getItem('sorbz_tel'); if (t) $('#tel').value = mascara(t); } catch (_) {}
-  if (telUrl.length >= 10 && API && !API.startsWith('COLE')) {
-    $('#cartao').scrollIntoView(); $('#fConsulta').requestSubmit();
-  }
-  if (!API || API.startsWith('COLE')) { renderPosts([]); return; }
+  let t = telUrl;
+  try { t = telUrl || localStorage.getItem('sorbz_tel') || ''; } catch (_) {}
+  if (!API || API.startsWith('COLE')) { renderPosts([]); renderInsta(); return; }
+  if (t.length >= 10) { $('#tel').value = mascara(t); $('#fConsulta').requestSubmit(); }
   try {
     const r = await fetch(`${API}?a=info`).then(r => r.json());
     if (r.ok) { aplicaConfig(r.config); renderPosts(r.novidades); } else renderPosts([]);
   } catch (_) { renderPosts([]); }
+  renderInsta();
 })();
 </script>
 </body>
