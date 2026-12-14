@@ -9,8 +9,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="config.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -49,6 +50,14 @@
         <div class="barra"><i id="cBarra" style="width:0"></i></div>
         <div class="info"><span id="cTexto"></span><small id="cSaldo"></small></div>
         <div class="premio-pronto oculto" id="cPremio"></div>
+        <div class="qrbox">
+          <div class="qr" id="cQr"></div>
+          <div>
+            <b>Seu QR Sorbz</b>
+            <small>Mostre no caixa a cada compra e seus carimbos entram na hora. Salve na galeria pra ter sempre à mão!</small>
+            <a class="btn amarelo peq" id="cQrSalvar" download="meu-qr-sorbz.png">⬇ Salvar QR</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -126,7 +135,16 @@ function renderPosts(lista) {
     </article>`).join('');
 }
 
-function renderCartao(c) {
+const linkQr = tel => location.origin + location.pathname.replace(/[^/]*$/, '') + '?tel=' + tel;
+function renderQr(tel) {
+  if (!window.qrcode) return;
+  const q = qrcode(0, 'M'); q.addData(linkQr(tel)); q.make();
+  $('#cQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+  $('#cQrSalvar').href = q.createDataURL(10, 4);
+}
+
+function renderCartao(c, tel) {
+  renderQr(tel);
   const meta = c.meta, n = c.carimbos;
   const mostrar = Math.max(meta, n >= meta ? meta : 0);
   const cheios = Math.min(n, meta);
@@ -156,14 +174,18 @@ $('#fConsulta').addEventListener('submit', async e => {
     const r = await fetch(`${API}?a=consulta&tel=${tel}`).then(r => r.json());
     if (!r.ok) { $('#cartaoCliente').classList.add('oculto'); m.className = 'msg erro'; m.textContent = r.erro; return; }
     try { localStorage.setItem('sorbz_tel', tel); } catch (_) {}
-    renderCartao(r.cliente);
+    renderCartao(r.cliente, tel);
   } catch (err) {
     m.className = 'msg erro'; m.textContent = 'Não foi possível consultar agora. Tente de novo em instantes.';
   } finally { b.disabled = false; b.textContent = 'Ver meus carimbos'; }
 });
 
 (async () => {
-  try { const t = localStorage.getItem('sorbz_tel'); if (t) $('#tel').value = mascara(t); } catch (_) {}
+  const telUrl = soDig(new URLSearchParams(location.search).get('tel'));
+  try { const t = telUrl || localStorage.getItem('sorbz_tel'); if (t) $('#tel').value = mascara(t); } catch (_) {}
+  if (telUrl.length >= 10 && API && !API.startsWith('COLE')) {
+    $('#cartao').scrollIntoView(); $('#fConsulta').requestSubmit();
+  }
   if (!API || API.startsWith('COLE')) { renderPosts([]); return; }
   try {
     const r = await fetch(`${API}?a=info`).then(r => r.json());

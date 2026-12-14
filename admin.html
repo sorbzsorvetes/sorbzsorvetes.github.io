@@ -9,8 +9,10 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script src="config.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -52,6 +54,8 @@
       <div class="grid2">
         <div class="card">
           <h3 class="display" style="font-size:1.5rem;margin-bottom:14px">Registrar compra</h3>
+          <button type="button" class="btn ciano" id="bScan" style="width:100%;margin-bottom:10px">📷 Escanear QR do cliente</button>
+          <div class="scanner oculto" id="scanner"></div>
           <form id="fCompra">
             <label for="cTel">Celular do cliente</label>
             <input id="cTel" type="tel" inputmode="numeric" placeholder="(11) 99999-9999" required>
@@ -63,7 +67,10 @@
             <label for="cValor" style="margin-top:12px">Valor da compra (R$)</label>
             <input id="cValor" inputmode="decimal" placeholder="0,00" required>
             <div class="msg" id="cPrev" style="color:var(--amarelo)"></div>
-            <button class="btn" style="width:100%;margin-top:8px" id="bCompra">Registrar compra</button>
+            <div class="linha" style="margin-top:8px">
+              <button class="btn" id="bCompra" style="flex:1">Registrar compra</button>
+              <button type="button" class="btn amarelo" id="bUm">+1 carimbo</button>
+            </div>
           </form>
           <div class="msg" id="mCompra"></div>
         </div>
@@ -161,6 +168,11 @@
 <dialog id="dCliente"><div class="card">
   <h3 class="display" style="font-size:1.6rem" id="dNomeTit"></h3>
   <p style="color:var(--suave);margin-bottom:14px" id="dTel"></p>
+  <div class="qrbox" style="margin:0 0 14px">
+    <div class="qr" id="dQr"></div>
+    <div><b>QR do cliente</b><small>Mande pelo WhatsApp ou imprima pro cliente.</small>
+      <a class="btn amarelo peq" id="dQrBaixar">⬇ Baixar QR</a></div>
+  </div>
   <div class="linha">
     <div><label>Nome</label><input id="dNome"></div>
     <div style="flex:0 0 110px"><label>Carimbos</label><input id="dCarimbos" inputmode="numeric"></div>
@@ -307,6 +319,41 @@ $('#fCompra').addEventListener('submit', e => {
     } catch (err) { msg($('#mCompra'), err.message, 'erro'); }
   });
 });
+/* QR: link do cartão do cliente + leitor pela câmera */
+const linkQr = tel => location.origin + location.pathname.replace(/[^/]*$/, '') + '?tel=' + tel;
+let leitor = null;
+async function pararScan() {
+  if (leitor) { try { await leitor.stop(); } catch (_) {} leitor = null; }
+  $('#scanner').classList.add('oculto'); $('#bScan').textContent = '📷 Escanear QR do cliente';
+}
+$('#bScan').onclick = async () => {
+  if (leitor) return pararScan();
+  if (!window.Html5Qrcode) return toast('Leitor de QR não carregou. Recarregue a página.');
+  $('#scanner').classList.remove('oculto'); $('#bScan').textContent = '✖ Fechar câmera';
+  leitor = new Html5Qrcode('scanner');
+  try {
+    await leitor.start({ facingMode: 'environment' }, { fps: 10, qrbox: 220 }, async txt => {
+      let tel = '';
+      try { tel = new URL(txt).searchParams.get('tel') || ''; } catch (_) { tel = txt; }
+      tel = soDig(tel);
+      if (tel.length < 10) return;
+      if (navigator.vibrate) navigator.vibrate(80);
+      await pararScan();
+      $('#cTel').value = mascara(tel);
+      $('#cTel').dispatchEvent(new Event('input'));
+      $('#cValor').focus();
+    });
+  } catch (err) {
+    await pararScan();
+    toast('Não consegui abrir a câmera. Libere a permissão no navegador.');
+  }
+};
+$('#bUm').onclick = () => {
+  if (soDig($('#cTel').value).length < 10) return msg($('#mCompra'), 'Escaneie o QR ou digite o celular.', 'erro');
+  $('#cValor').value = String(Number(CFG.VALOR_POR_CARIMBO) || 100).replace('.', ',');
+  previa(); $('#fCompra').requestSubmit();
+};
+
 $('#bResgatar').onclick = () => resgatar(ATUAL, $('#bResgatar'), c => { resumo(c); msg($('#mCompra'), `Prêmio entregue para ${c.nome}! 🎁`, 'ok'); });
 
 async function resgatar(c, btn, depois) {
@@ -349,6 +396,12 @@ async function abrirCliente(c) {
   $('#dNomeTit').textContent = c.nome; $('#dTel').textContent = mascara(c.tel);
   $('#dNome').value = c.nome; $('#dCarimbos').value = c.carimbos;
   $('#dWhats').href = 'https://wa.me/55' + c.tel;
+  if (window.qrcode) {
+    const q = qrcode(0, 'M'); q.addData(linkQr(c.tel)); q.make();
+    $('#dQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true });
+    $('#dQrBaixar').href = q.createDataURL(10, 4);
+    $('#dQrBaixar').download = 'qr-sorbz-' + String(c.nome).split(' ')[0].toLowerCase() + '.png';
+  }
   $('#dResgatar').disabled = c.carimbos < (Number(CFG.CARIMBOS_PREMIO) || 5);
   msg($('#dMsg'), ''); $('#dHist').innerHTML = '<tr><td class="vazio">Carregando histórico…</td></tr>';
   $('#dCliente').showModal();
