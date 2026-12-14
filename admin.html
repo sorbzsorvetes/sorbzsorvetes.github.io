@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -143,6 +143,8 @@
           <label style="margin-top:12px">Instagram (sem @)</label><input id="kINSTAGRAM">
           <label style="margin-top:12px">Endereço</label><input id="kENDERECO">
           <label style="margin-top:12px">Horário</label><input id="kHORARIO">
+          <label style="margin-top:12px">Posts do Instagram no site (cole os links, um por linha, até 6)</label>
+          <textarea id="kINSTA_POSTS" placeholder="https://www.instagram.com/p/..."></textarea>
           <button class="btn" style="margin-top:16px">Salvar</button>
           <div class="msg" id="mConfig"></div>
         </form>
@@ -484,7 +486,7 @@ $('#fNovidade').addEventListener('submit', e => {
 });
 
 /* ---------- ajustes ---------- */
-const CHAVES = ['VALOR_POR_CARIMBO', 'CARIMBOS_PREMIO', 'PREMIO', 'WHATSAPP', 'INSTAGRAM', 'ENDERECO', 'HORARIO'];
+const CHAVES = ['VALOR_POR_CARIMBO', 'CARIMBOS_PREMIO', 'PREMIO', 'WHATSAPP', 'INSTAGRAM', 'ENDERECO', 'HORARIO', 'INSTA_POSTS'];
 function preencheConfig() { CHAVES.forEach(k => $('#k' + k).value = CFG[k] ?? ''); }
 $('#fConfig').addEventListener('submit', e => {
   e.preventDefault();

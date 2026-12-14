@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍦</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script src="config.js?v=3"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 </head>
@@ -220,6 +220,16 @@ async function renderInsta() {
   const vazio = () => el.innerHTML = Array.from({ length: 6 }, (_, i) =>
     `<a class="insta-item vazio-ig" href="${perfil}" target="_blank" rel="noopener"><span>${['🍦', '🍨', '🍧', '🍓', '🍫', '🥭'][i]}</span></a>`).join('');
   const url = window.SORBZ_INSTA_FEED;
+  const links = String(CFG.INSTA_POSTS || '').split(/[\s,]+/)
+    .map(l => (l.match(/instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)/) || [])).filter(m => m[2])
+    .slice(0, 6).map(m => `https://www.instagram.com/${m[1]}/${m[2]}/`);
+  if (!url && links.length) {
+    el.className = 'insta-embeds';
+    el.innerHTML = links.map(l => `<div class="insta-embed"><blockquote class="instagram-media" data-instgrm-permalink="${l}?utm_source=ig_embed" data-instgrm-version="14"><a href="${l}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote></div>`).join('');
+    if (window.instgrm) window.instgrm.Embeds.process();
+    else { const s = document.createElement('script'); s.async = true; s.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(s); }
+    return;
+  }
   if (!url) return vazio();
   let posts = null;
   try {
